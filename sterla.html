@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STERLA - Offline Mock Version</title>
+
+<!-- Google Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #c3d9ff, #f2f8ff);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  height: 100%;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.25);
+  border-right: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: slideLeft 0.7s ease;
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.sidebar h2 {
+  color: #1a1a1a;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.menu-btn {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: 12px;
+  color: #333;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  transition: 0.2s;
+}
+
+.menu-btn:hover {
+  background: rgba(255,255,255,0.6);
+  transform: scale(1.03);
+}
+
+/* MAIN CONTENT */
+.main {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* PAGE SECTIONS */
+.section {
+  display: none;
+  animation: fade 0.5s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.active {
+  display: block;
+}
+
+/* AI CHAT */
+.chat-box {
+  width: 100%;
+  height: 350px;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 15px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: white;
+}
+
+.msg {
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+
+/* MINDMAP */
+.node {
+  background: rgba(255,255,255,0.6);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+  border-left: 4px solid #4c6ef5;
+}
+
+/* QUIZ */
+.quiz-q {
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.5);
+  padding: 15px;
+  border-radius: 12px;
+}
+
+/* WORKSHEET */
+textarea {
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+  padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>STERLA</h2>
+    <div class="menu-btn" onclick="showPage('home')">
+      <span class="material-symbols-rounded">home</span> Home
+    </div>
+    <div class="menu-btn" onclick="showPage('ai')">
+      <span class="material-symbols-rounded">smart_toy</span> AI Chat
+    </div>
+    <div class="menu-btn" onclick="showPage('mindmap')">
+      <span class="material-symbols-rounded">account_tree</span> Mind Map
+    </div>
+    <div class="menu-btn" onclick="showPage('quiz')">
+      <span class="material-symbols-rounded">quiz</span> Quiz
+    </div>
+    <div class="menu-btn" onclick="showPage('worksheet')">
+      <span class="material-symbols-rounded">description</span> Worksheet
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <h1>Welcome to STERLA</h1>
+  <p>Your smart study companion — Offline Presentation Version.</p>
+</div>
+
+<!-- AI CHAT -->
+<div id="ai" class="section">
+  <h1>AI Chat</h1>
+  <div class="chat-box" id="chatBox"></div>
+  <input class="chat-input" id="chatInput" placeholder="Ask STERLA..." onkeydown="if(event.key==='Enter') sendMsg()">
+</div>
+
+<!-- MINDMAP -->
+<div id="mindmap" class="section">
+  <h1>Mind Map – Revolt of 1857</h1>
+
+  <div class="node"><b>Main Cause:</b> Political, economic, social, and military grievances.</div>
+  <div class="node"><b>Immediate Cause:</b> Enfield rifle cartridge controversy.</div>
+  <div class="node"><b>Leaders:</b> Rani Lakshmibai, Nana Saheb, Tantia Tope, Bahadur Shah Zafar.</div>
+  <div class="node"><b>Events:</b> Meerut uprising, Delhi capture, Kanpur & Lucknow battles.</div>
+  <div class="node"><b>Result:</b> Failure but massive impact on Indian nationalism.</div>
+  <div class="node"><b>Outcome:</b> End of East India Company; Crown Rule begins.</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <h1>Quiz – Revolt of 1857</h1>
+
+  <div class="quiz-q">
+    1. What was the immediate cause of the 1857 revolt?<br>
+    <input type="radio" name="q1"> Doctrine of Lapse<br>
+    <input type="radio" name="q1" value="correct"> Enfield Rifle Cartridges<br>
+    <input type="radio" name="q1"> Heavy Taxes
+  </div>
+
+  <div class="quiz-q">
+    2. Who was declared the symbolic leader of the revolt?<br>
+    <input type="radio" name="q2"> Tantia Tope<br>
+    <input type="radio" name="q2" value="correct"> Bahadur Shah Zafar<br>
+    <input type="radio" name="q2"> Rani Lakshmibai
+  </div>
+
+  <button onclick="checkQuiz()">Submit Quiz</button>
+  <p id="quizResult" style="margin-top:10px;font-weight:bold;"></p>
+</div>
+
+<!-- WORKSHEET -->
+<div id="worksheet" class="section">
+  <h1>Worksheet Generator</h1>
+  <p>Click to generate a short worksheet for the Revolt of 1857.</p>
+  <button onclick="generateWS()">Generate</button>
+
+  <textarea id="wsOutput"></textarea>
+</div>
+
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ------------------ MOCK AI ------------------ */
+function mockAI(prompt){
+  const p = prompt.toLowerCase();
+
+  // Approved presentation questions:
+  if (p.includes("revolt of 1857")) 
+    return "The Revolt of 1857 was the first major uprising against British rule. It began in Meerut due to resentment among soldiers, and quickly spread across North India.";
+
+  if (p.includes("cause")) 
+    return "Major causes included political annexations, high taxes, social reforms, and military discrimination.";
+
+  if (p.includes("leader")) 
+    return "Key leaders: Rani Lakshmibai, Nana Saheb, Tantia Tope, Kunwar Singh, and Bahadur Shah Zafar.";
+
+  if (p.includes("result")) 
+    return "The revolt failed but had a huge impact. It ended Company rule and started direct British Crown control.";
+
+  // Safe simple Qs
+  if (p.includes("2+2") || p.includes("2=2")) return "2 equals 2.";
+
+  return "STERLA is still learning! Ask about the 'Revolt of 1857'.";
+}
+
+function sendMsg(){
+  const box = document.getElementById("chatBox");
+  const input = document.getElementById("chatInput");
+  const userMsg = input.value.trim();
+  if(!userMsg) return;
+
+  box.innerHTML += `<div class='msg'><b>You:</b> ${userMsg}</div>`;
+  const reply = mockAI(userMsg);
+
+  box.innerHTML += `<div class='msg'><b>STERLA:</b> ${reply}</div>`;
+  box.scrollTop = box.scrollHeight;
+  input.value = "";
+}
+
+/* ------------------ QUIZ ------------------ */
+function checkQuiz(){
+  let score = 0;
+  if (document.querySelector("input[name='q1']:checked")?.value === "correct") score++;
+  if (document.querySelector("input[name='q2']:checked")?.value === "correct") score++;
+
+  document.getElementById("quizResult").innerText = "Your Score: " + score + "/2";
+}
+
+/* ------------------ WORKSHEET ------------------ */
+function generateWS(){
+  document.getElementById("wsOutput").value =
+`Worksheet – Revolt of 1857
+
+1. State two political causes of the revolt.
+2. Who was proclaimed the emperor during the revolt?
+3. What was the immediate cause of the revolt?
+4. Name any two leaders of the revolt.
+5. Write a short note on the outcome of the revolt.`;
+}
+</script>
+
+</body>
+</html>
